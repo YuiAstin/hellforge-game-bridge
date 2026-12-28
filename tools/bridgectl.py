@@ -136,6 +136,11 @@ def ask(command, wait=6):
 def request(word, wait=100):
     """asks the watcher (play, stop, stop-now, status); answers its reply text, or None"""
     req, rep = os.path.join(W, 'request.txt'), os.path.join(W, 'reply.txt')
+    try:    # (a request left for a watcher that is not running would be done whenever it is next started)
+        if time.time() - os.stat(os.path.join(W, 'watcher-alive.txt')).st_mtime > 20:
+            return None
+    except OSError:
+        return None
     n = max([0] + numbers(read(req)) + numbers(read(rep))) + 1
     with open(req, 'a') as f:
         f.write('%d %s\n' % (n, word))
@@ -640,7 +645,7 @@ def main(a):
         reply = request('play', 100)
         st = to_ship(BUDGET - 110 if mission else 60) if reply else 0
         m = to_mission() if mission and st >= 3 else None
-        out(ok=st >= 3 and m is not False, state=st, mission=m, guard=g, reply=(reply or 'no reply from the watcher')[:200])
+        out(ok=st >= 3 and m is not False, state=st, mission=m, guard=g, reply=(reply or 'no reply from the watcher: is its window (watcher\\Start-watcher.cmd) open?')[:200])
     elif c == 'stop':
         keep = flag('--keep')
         s = newest()
