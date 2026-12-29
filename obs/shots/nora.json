@@ -1,0 +1,20 @@
+{
+  "nora-jump-hunt": {
+    "about": "three jumps, Shadow Hunt from the top, landing at a run",
+    "before": ["safe on", "foe AE63E525853D7044 24 -4", "foe 96BA14C9EBB49CE1 28 2", "foe B92435FBF60F0748 26 6", "foe 9647B00CC3A9D36F 30 -8", 2],
+    "steps": ["key w 4200", 0.6, "key space 60", 0.8, "key space 60", 0.8, "key space 60", 0.4, "key c 80", 5],
+    "tail": 2
+  },
+  "nora-hex": {
+    "about": "Piercing Hex into a group: the first burst, the seal, the second burst",
+    "before": ["safe on", "foe AE63E525853D7044 20 -2", "foe AE63E525853D7044 21 1", "foe 7ECE5304F868F6B3 19 3", 1.5],
+    "steps": [0.5, "key x 80", 4.5],
+    "tail": 1.5
+  },
+  "nora-spirit": {
+    "about": "Spirit Pursuit sent out, two of its shots",
+    "before": ["safe on", "foe B92435FBF60F0748 24 0", "foe 7ECE5304F868F6B3 20 4", 1.5],
+    "steps": [0.5, "key z 80", 8],
+    "tail": 1
+  }
+}

@@ -3,3 +3,5 @@ state/
 *.pdb
 *.lib
 __pycache__/
+obs/*.txt
+obs/take.json

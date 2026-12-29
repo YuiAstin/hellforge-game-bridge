@@ -14,6 +14,7 @@ did not start, and it is not for the live online game.
 |---|---|
 | `src/` | The mod (`game_bridge.c` and its headers). One DLL, C11. |
 | `tools/bridgectl.py` | The shell side: start and stop sessions, send commands, wait, read logs, install a build, run checks and soak runs. Python standard library only. |
+| `obs/`, `tools/shoot.py` | Filming: a watcher that starts and stops takes in OBS when asked through a file, and a script that plays a list of shots (`obs/shots/*.json`) while it records. It refuses while you stream or record yourself. |
 | `watcher/` | A small PowerShell loop that runs HellForge's own command line (`play`, `stop`, `status`) when asked through a file, so a session can be started from a sandbox that cannot start programs. |
 | `checks/` | Check files: steps and what is expected (`bridge-self.check` shows every step). |
 | `run/` | C snippets for the `run` command (`hello.c` is the pattern). |
