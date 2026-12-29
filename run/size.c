@@ -1,5 +1,5 @@
 /* run size: a unit's solid shape. bridge\size.txt holds its resource; it is put at (120, -120), measured with rays, left there.
- * To bridge\size-<resource>.txt: the top's height every 0.25 m, 24 x 24 m round it. */
+ * To bridge\size-<resource>.txt: the top's height every 0.4 m, 48 x 48 m round it. */
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "hellforge_mod.h"
 #include "hellforge_functions.h"
+#define R 60
 #define DIR "Z:\\HD2HF\\HellForge\\userdata\\environment\\Local\\HellForgeMods\\bridge\\"
 __declspec(dllexport) int bridge_run(const HfApi* hf, HfMod* mod, uintptr_t game, char* out, int room)
 {
@@ -33,11 +34,11 @@ __declspec(dllexport) int bridge_run(const HfApi* hf, HfMod* mod, uintptr_t game
     f = fopen(path, "w");
     float lo[3] = {99, 99, 99}, hi[3] = {-99, -99, -99};
     static uint8_t hits[32 * 44];
-    for (int j = 48; f && j >= -48; j--)
+    for (int j = R; f && j >= -R; j--)
     {
-        for (int i = -48; i <= 48; i++)
+        for (int i = -R; i <= R; i++)
         {
-            float x = i * 0.25f, y = j * 0.25f, from[3] = {o[0] + x, o[1] + y, 40}, down[3] = {0, 0, -1}, top = 0;
+            float x = i * 0.4f, y = j * 0.4f, from[3] = {o[0] + x, o[1] + y, 40}, down[3] = {0, 0, -1}, top = 0;
             memset(hits, 0, sizeof hits);
             uint32_t n = ray(id, from, down, 60, 2, 1, 0, 0x80000009u, 0, hits, 32);
             for (uint32_t k = 0; k < n && k < 32; k++) { float d; uint32_t u; memcpy(&d, hits + 44u * k + 24, 4); memcpy(&u, hits + 44u * k + 28, 4); if (u && 40 - d > top) top = 40 - d; }
